@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pagamento por boleto - RecargaBUS</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="icon" type="image/png" href="imagens/3-Photoroom.png">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; frame-src 'none'">
+    <script defer src="js/script.js"></script>
+</head>
+<body class="tema-publica">
+<div class="cabecalho">
+    <header>
+        <a class="logo" href="inicio_logado.html"><img src="imagens/logo.png" alt="RecargaBUS"></a>
+        <a href="paginainicial.html">Voltar ao perfil</a>
+        <a href="suporte_logado.html">Fale Conosco</a>
+    </header>
+</div>
+
+<main>
+    <div class="login-container pagamento-container">
+        <h1>Pagamento por boleto</h1>
+        <p><strong>Valor:</strong> R$ <span id="valor">20,00</span></p>
+        <p><strong>Status:</strong> <span id="status-pagamento">Demonstração</span></p>
+
+            <a class="btn-login" href="#exemplo" role="button" rel="noopener">Abrir boleto</a>
+
+            <label for="linha-boleto">Linha/código do boleto:</label>
+            <textarea id="linha-boleto" rows="4" readonly>BOLETO DE EXEMPLO • SEM VALOR</textarea>
+            <button type="button" class="btn-login">Copiar código</button>
+
+        <p class="mensagem-apoio">Simulação visual. Nenhuma cobrança será gerada.</p>
+
+        <div class="links">
+            <a href="paginainicial.html">Voltar ao perfil</a>
+        </div>
+    </div>
+</main>
+
+</body>
+</html>

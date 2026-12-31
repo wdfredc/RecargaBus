@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Página de Recarga - RecargaBUS</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="icon" type="image/png" href="imagens/3-Photoroom.png">
+
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; frame-src 'none'">
+    <script defer src="js/script.js"></script>
+</head>
+<body>
+
+<div class="cabecalho">
+    <header>
+        <a class="logo" href="inicio_logado.html">
+            <img src="imagens/logo.png" alt="RecargaBUS">
+        </a>
+
+                <a href="inicio_logado.html">Tela inicial</a>
+            	<a href="suporte_logado.html">Fale Conosco</a>
+        
+        <div class="perfil-area">
+            <button type="button" class="perfil-btn" id="perfilBtn">
+                <img src="imagens/perfil-default.svg" id="fotoPerfil" class="foto-perfil" alt="Perfil" onerror="this.onerror=null;this.src='imagens/perfil-default.svg';">
+            </button>
+            
+            <div class="menu-perfil" id="menuPerfil">
+                <form novalidate autocomplete="off" data-demo="alterar_foto" class="form-upload-foto">
+                    
+                    <label class="trocar-foto">
+                        Alterar foto
+                        <input type="file" id="inputFoto" name="foto_perfil" accept="image/png, image/jpeg, image/webp">
+                    </label>
+                </form>
+
+                <button type="button" id="toggleTema" class="btn-tema">🌙 Tema Escuro</button>
+
+                <div class="ajuste-fonte">
+                    <span class="titulo-ajuste-fonte">Tamanho da fonte</span>
+                    <div class="controles-fonte">
+                        <button type="button" id="diminuirFonte" class="btn-fonte">A-</button>
+                        <button type="button" id="fontePadrao" class="btn-fonte">A</button>
+                        <button type="button" id="aumentarFonte" class="btn-fonte">A+</button>
+                    </div>
+                </div>
+
+                <a href="inicio_logado.html">Tela inicial</a>
+                <a href="config.html">Editar perfil</a>
+                <a href="suporte_logado.html">Fale Conosco</a>
+                <a href="index.html">Sair</a>
+            </div>
+        </div>
+    </header>
+</div>
+
+<h1 class="olausuario">Olá, Alex! <small style="font-size:0.7em">· Demonstração</small></h1>
+
+<div class="recarga-container">
+    <div class="recarga-bg"></div>
+
+        <div class="modal-cartao-obrigatorio" id="modalCartaoObrigatorio" hidden>
+            <div class="modal-cartao-box">
+                <button type="button" class="fechar-modal-cartao" id="fecharModalCartao" aria-label="Fechar">×</button>
+
+                <h2>Cadastre seu primeiro cartão</h2>
+                <p>Antes de usar a área de recarga, vincule um cartão à sua conta.</p>
+
+                <form novalidate autocomplete="off" data-demo="salvar_cartao">
+                    <label for="numero_cartao_modal">Número do cartão:</label>
+                    <input type="text" id="numero_cartao_modal" name="numero_cartao" required maxlength="25" inputmode="text" pattern="[A-Za-z0-9.-]{1,25}" placeholder="Digite até 25 caracteres">
+                    <small id="erro-numero-cartao-modal" class="mensagem-erro"></small>
+
+                    <label for="id_empresa_modal">Empresa de transporte:</label>
+                    <select id="id_empresa_modal" name="id_empresa" required>
+                        <option value="">Selecione</option>
+                        
+                            <option value="1">
+                                Transporte Urbano
+                            </option>
+                        
+                    </select>
+
+                    <input type="submit" value="Salvar cartão" >
+                </form>
+            </div>
+        </div>
+
+    <div class="recarga-conteudo">
+        <form novalidate autocomplete="off" id="form-recarga" data-demo="pagamento" data-tem-cartoes="1">
+            <h1>Saldo atual: R$ 35,00</h1>
+            <h1>Recarga</h1>
+            <h2>Registrar nova operação</h2>
+
+            <div class="modo-recarga">
+                <label class="opcao-modo-recarga">
+                    <input type="radio" name="modo_recarga" value="proprio" checked >
+                    Recarregar meu cartão
+                </label>
+                <label class="opcao-modo-recarga">
+                    <input type="radio" name="modo_recarga" value="destinatario" >
+                    Enviar crédito para outro usuário
+                </label>
+            </div>
+
+            <div id="bloco-cartao-proprio">
+                <label for="id_cartao">Cartão vinculado à conta:</label>
+                <select id="id_cartao" name="id_cartao" required >
+                    <option value="">Selecione</option>
+                    
+                        <option value="1" selected>
+                            RB-1024
+                            - Transporte Urbano
+                            - Saldo: R$ 35,00
+                        </option>
+                    
+                </select>
+                <small id="erro-cartao-proprio" class="mensagem-erro"></small>
+                <small class="mensagem-apoio">Cartão de exemplo. Nenhum dado será salvo.</small>
+            </div>
+
+            <div id="bloco-destinatario" class="bloco-secundario oculto">
+                <label for="numero_cartao_destino">Número do cartão do destinatário:</label>
+                <input id="numero_cartao_destino" name="numero_cartao_destino" type="text" maxlength="25" inputmode="text" pattern="[A-Za-z0-9.-]{1,25}" >
+                <small id="destinatario-validacao" class="mensagem-erro"></small>
+                <div id="destinatario-preview" class="destinatario-preview oculto">
+                    <span>Destinatário identificado:</span>
+                    <strong id="nome-destinatario"></strong>
+                </div>
+            </div>
+
+            <label for="valor-recarga">Valor da operação:</label>
+            <div class="input-prefixo">
+                <span class="prefixo">R$</span>
+                <input id="valor-recarga" value="20" name="valor_recarga" type="number" step="0.01" min="1" inputmode="decimal" required >
+            </div>
+            <small id="erro-valor" class="mensagem-erro"></small>
+
+            <label>Forma de pagamento:</label>
+            <label><input type="radio" name="forma_pagamento" value="PIX" required checked > PIX</label>
+            <label><input type="radio" name="forma_pagamento" value="CARTAO_DEBITO" required > Cartão de Débito</label>
+            <label><input type="radio" name="forma_pagamento" value="CARTAO_CREDITO" required > Cartão de Crédito</label>
+            <label><input type="radio" name="forma_pagamento" value="BOLETO"> Boleto</label>
+            
+            <a class="btn-link" href="cadastrar_cartao.html">Cadastrar novo cartão</a>
+            <button id="btn-recarregar" type="submit" >Confirmar operação</button>
+        </form>
+
+        <div class="painel-lateral-recarga">
+            <section class="chegadas"><h2>Próximas chegadas</h2><p>Terminal Oeste · Horários ilustrativos</p>
+  <div>101 · Centro <b>3 min</b></div><div>203 · Terminal Leste <b>8 min</b></div><div>305 · Universidade <b>14 min</b></div></section>
+
+            <div class="plano-anuncios">
+                <h3>Modo sem anúncios</h3>
+                <p>Os anúncios ainda serão implementados. Esta área fica reservada para a futura integração de anúncios reais e assinatura.</p>
+                <button type="button" class="btn-remover-anuncios">Remover anúncios</button>
+                <button type="button" class="btn-restaurar-anuncios">Restaurar anúncios</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container-cadastro assistente-ia-card">
+    <div class="assistente-ia-topo">
+        <div>
+            <h2>Assistente IA RecargaBUS</h2>
+            <p>Pergunte sobre saldo, cartões, histórico, empresas ou peça uma sugestão de recarga.</p>
+        </div>
+        <span class="assistente-ia-badge">Demonstração</span>
+    </div>
+
+    <div class="assistente-ia-chat" id="assistenteIaChat" aria-live="polite">
+        <div class="mensagem-ia mensagem-ia-bot">
+            Olá, Alex! Explore as respostas de exemplo. Exemplos: “qual meu saldo?”, “quanto devo recarregar?” ou “mostre meu histórico”.
+        </div>
+    </div>
+
+    <div class="assistente-ia-sugestoes">
+        <button type="button" class="sugestao-ia" data-pergunta="Qual meu saldo?">Meu saldo</button>
+        <button type="button" class="sugestao-ia" data-pergunta="Quanto devo recarregar?">Sugestão de recarga</button>
+        <button type="button" class="sugestao-ia" data-pergunta="Mostre meu histórico">Histórico</button>
+        <button type="button" class="sugestao-ia" data-pergunta="Quais cartões eu tenho?">Cartões</button>
+    </div>
+
+    <form novalidate autocomplete="off" class="assistente-ia-form" id="assistenteIaForm">
+        <input type="text" id="perguntaIa" name="pergunta" maxlength="500" autocomplete="off" placeholder="Digite sua pergunta para a IA..." required>
+        <button type="submit" id="btnPerguntarIa">Perguntar</button>
+    </form>
+</div>
+
+<div class="container-cadastro">
+    <h2>Seus cartões</h2>
+    
+        <div class="lista-cartoes">
+            
+                <div class="cartao-resumo">
+                    <strong>RB-1024</strong>
+                    <span>Transporte Urbano</span>
+                    <span>Status: Ativo</span>
+                    <span>Saldo atual: R$ 35,00</span>
+                    <span>Última sincronização: 10/06/2026 14:30</span>
+                </div>
+            
+        </div>
+</div>
+
+<div class="container-cadastro">
+    <h2>Últimas transações</h2>
+    
+        <div class="tabela-wrapper">
+            <table class="tabela-dados">
+                <thead>
+                    <tr>
+                        <th>Código</th>
+                        <th>Cartão</th>
+                        <th>Tipo</th>
+                        <th>Valor</th>
+                        <th>Status</th>
+                        <th>Descrição</th>
+                        <th>Data</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    
+                    <tr>
+                        <td>DEMO-01</td>
+                        <td>RB-1024</td>
+                        <td>Recarga</td>
+                        <td>R$ 20,00</td>
+                        <td>Ativo</td>
+                        <td>Pix</td>
+                        <td>10/06/2026 14:30</td>
+                    </tr>
+                    
+                </tbody>
+            </table>
+        </div>
+</div>
+
+<div class="rodape">
+    <footer class="footer">
+        <p>RecargaBUS© - Todos os direitos reservados.</p>
+    </footer>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suporte - RecargaBUS</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="icon" type="image/png" href="imagens/3-Photoroom.png">
+
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; frame-src 'none'">
+    <script defer src="js/script.js"></script>
+</head>
+<body>
+
+<div class="cabecalho">
+    <header>
+        <a class="logo" href="inicio_logado.html">
+            <img src="imagens/logo.png" alt="RecargaBUS">
+        </a>
+        
+                <a href="inicio_logado.html">Tela inicial</a>
+                <a href="paginainicial.html">Voltar para recarga</a>
+
+        <div class="perfil-area">
+            <button type="button" class="perfil-btn" id="perfilBtn">
+                <img src="imagens/perfil-default.svg" id="fotoPerfil" class="foto-perfil" alt="Perfil" onerror="this.onerror=null;this.src='imagens/perfil-default.svg';">
+            </button>
+
+            <div class="menu-perfil" id="menuPerfil">
+                <form novalidate autocomplete="off" data-demo="alterar_foto" class="form-upload-foto">
+                    <label class="trocar-foto">
+                        Alterar foto
+                        <input type="file" id="inputFoto" name="foto_perfil" accept="image/png, image/jpeg, image/webp">
+                    </label>
+                </form>
+
+                <button type="button" id="toggleTema" class="btn-tema">🌙 Tema Escuro</button>
+
+                <div class="ajuste-fonte">
+                    <span class="titulo-ajuste-fonte">Tamanho da fonte</span>
+                    <div class="controles-fonte">
+                        <button type="button" id="diminuirFonte" class="btn-fonte">A-</button>
+                        <button type="button" id="fontePadrao" class="btn-fonte">A</button>
+                        <button type="button" id="aumentarFonte" class="btn-fonte">A+</button>
+                    </div>
+                </div>
+
+                <a href="inicio_logado.html">Tela inicial</a>
+                <a href="paginainicial.html">Voltar para recarga</a>
+                <a href="config.html">Configurações</a>
+                <a href="index.html">Sair</a>
+            </div>
+        </div>
+    </header>
+</div>
+
+<main>
+<div class="container-cadastro">
+    <h1>Fale Conosco</h1>
+
+    <form novalidate autocomplete="off" data-demo="enviar">
+            <small class="aviso">Demonstração · Avance sem preencher dados reais.</small>
+        <div class="form-col">
+            <label for="nome">Nome completo:</label>
+            <input type="text" id="nome" name="nome" value="Alex Silva" required>
+
+            <label for="email">E-mail:</label>
+            <input type="email" id="email" name="email" value="alex@example.com" required>
+
+            <label for="mensagem">Mensagem:</label>
+            <textarea id="mensagem" name="mensagem" rows="5" placeholder="Digite sua mensagem aqui" required></textarea>
+        </div>
+
+        <input type="submit" value="Enviar">
+    </form>
+
+    <div class="links">
+        <a href="paginainicial.html">Voltar para a página inicial</a>
+    </div>
+</div>
+</main>
+
+<div class="rodape">
+    <footer class="footer">
+        <p>RecargaBUS© - Todos os direitos reservados.</p>
+    </footer>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cadastro - RecargaBUS</title>
+
+    <link rel="stylesheet" href="css/styles.css">
+
+    <link rel="icon" type="image/png" href="imagens/3-Photoroom.png">
+
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; frame-src 'none'">
+    <script defer src="js/script.js"></script>
+</head>
+
+<body class="tema-publica">
+
+<div class="cabecalho">
+    <header>
+        <a class="logo" href="index.html">
+            <img src="imagens/logo.png" alt="RecargaBUS">
+        </a>
+
+            <a href="login.html">Login</a>
+            <a href="cadastro.html">Cadastro</a>
+            <a href="suporte.html">Fale Conosco</a>
+
+        <div class="perfil-area">
+            <button type="button" class="perfil-btn" id="perfilBtn">
+                <img
+                    src="imagens/perfil-default.svg"
+                    id="fotoPerfil"
+                    class="foto-perfil"
+                    alt="Perfil"
+                    onerror="this.onerror=null;this.src='imagens/perfil-default.svg';"
+                >
+            </button>
+
+            <div class="menu-perfil" id="menuPerfil">
+                <button type="button" id="toggleTema" class="btn-tema">
+                    🌙 Tema Escuro
+                </button>
+
+                <div class="ajuste-fonte">
+                    <span class="titulo-ajuste-fonte">
+                        Tamanho da fonte
+                    </span>
+
+                    <div class="controles-fonte">
+                        <button type="button" id="diminuirFonte" class="btn-fonte">A-</button>
+                        <button type="button" id="fontePadrao" class="btn-fonte">A</button>
+                        <button type="button" id="aumentarFonte" class="btn-fonte">A+</button>
+                    </div>
+                </div>
+
+                <a href="index.html">Tela inicial</a>
+
+                    <a href="login.html">Login</a>
+                    <a href="cadastro.html">Cadastro</a>
+                    <a href="suporte.html">Fale Conosco</a>
+                
+            </div>
+        </div>
+    </header>
+</div>
+
+<main>
+    <div class="container-cadastro">
+
+        <h1>Cadastro</h1>
+
+        <form novalidate autocomplete="off" data-demo="cadastrar">
+            <small class="aviso">Demonstração · Avance sem preencher dados reais.</small>
+
+            <div class="form-col">
+
+                <h2>Dados pessoais</h2>
+
+                <label for="nome">Nome Completo:</label>
+                <input
+                    type="text"
+                    id="nome"
+                    name="nome"
+                    value=""
+                    maxlength="100"
+                    required
+                >
+
+                <small id="erro-nome" class="mensagem-erro">
+                    
+                </small>
+
+                <label for="cpf">CPF:</label>
+                <input
+                    type="text"
+                    id="cpf"
+                    name="cpf"
+                    maxlength="14"
+                    value=""
+                    required
+                >
+
+                <small id="erro-cpf" class="mensagem-erro">
+                    
+                </small>
+
+                <label for="email">E-mail:</label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    value=""
+                    maxlength="50"
+                    required
+                >
+
+                <label for="emailConf">Confirmação de E-mail:</label>
+                <input
+                    type="email"
+                    id="emailConf"
+                    name="emailConf"
+                    value=""
+                    maxlength="50"
+                    required
+                >
+
+                <label for="senha">Criar senha:</label>
+                <input
+                    type="password"
+                    id="senha"
+                    name="senha"
+                    required
+                    minlength="8"
+                    maxlength="50"
+                    autocomplete="new-password"
+                    aria-describedby="status-senha requisitos-senha erro-senha aviso-senha-cadastro"
+                >
+
+                <small id="aviso-senha-cadastro" class="senha-aviso">
+                    Crie uma senha para finalizar seu cadastro.
+                </small>
+
+                <small id="status-senha" class="senha-ajuda" aria-live="polite">
+                    Use pelo menos 8 caracteres, 1 letra maiúscula e 1 caractere especial.
+                </small>
+
+                <ul id="requisitos-senha" class="senha-requisitos" aria-live="polite">
+                    <li data-regra="tamanho" class="requisito-neutro">
+                        No mínimo 8 caracteres
+                    </li>
+
+                    <li data-regra="maiuscula" class="requisito-neutro">
+                        Pelo menos 1 letra maiúscula
+                    </li>
+
+                    <li data-regra="especial" class="requisito-neutro">
+                        Pelo menos 1 caractere especial
+                    </li>
+                </ul>
+
+                <div class="input-validacao">
+                    <label for="senhaConf">Confirmação de Senha:</label>
+                    <input
+                        type="password"
+                        id="senhaConf"
+                        name="senhaConf"
+                        required
+                        autocomplete="new-password"
+                        maxlength="50"
+                    >
+                </div>
+
+                <small id="erro-senha" class="mensagem-erro">
+                    
+                </small>
+
+                <label class="mostrar-senha">
+                    <input type="checkbox" id="mostrarSenha">
+                    Mostrar senha
+                </label>
+
+            </div>
+
+            <input type="submit" id="btn-cadastrar" value="Enviar">
+
+        </form>
+
+        <div class="links">
+            <a href="login.html">
+                Voltar para a página de login
+            </a>
+
+            <br>
+
+            <a href="index.html">
+                Voltar para página inicial
+            </a>
+        </div>
+
+    </div>
+</main>
+
+<div class="rodape">
+    <footer class="footer">
+        <p>RecargaBUS© - Todos os direitos reservados.</p>
+    </footer>
+</div>
+
+</body>
+</html>

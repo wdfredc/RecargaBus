@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Nova senha - RecargaBUS</title>
+
+    <link rel="stylesheet" href="css/styles.css">
+
+    <link rel="icon" type="image/png" href="imagens/3-Photoroom.png">
+
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; frame-src 'none'">
+    <script defer src="js/script.js"></script>
+</head>
+
+<body class="tema-publica">
+
+<div class="cabecalho">
+    <header>
+        <a class="logo" href="index.html">
+            <img src="imagens/logo.png" alt="RecargaBUS">
+        </a>
+
+        <a href="login.html">Login</a>
+        <a href="cadastro.html">Cadastro</a>
+        <button type="button" id="toggleTema" class="btn-tema btn-tema-publico" aria-label="Alternar tema">🌙</button>
+        <a href="suporte.html">Fale Conosco</a>
+    </header>
+</div>
+
+<main>
+    <div class="login-container">
+
+        <h1>Nova senha</h1>
+
+        <form novalidate autocomplete="off" data-demo="salvar_nova_senha" id="formNovaSenha">
+            <small class="aviso">Demonstração · Avance sem preencher dados reais.</small>
+
+            <label for="nova_senha">Nova senha:</label>
+            <input
+                type="password"
+                id="nova_senha"
+                name="senha"
+                required
+                minlength="8"
+                autocomplete="new-password"
+                placeholder="Digite a nova senha"
+            >
+
+            <small class="senha-ajuda">
+                A nova senha deve ter no mínimo 8 caracteres, 1 letra maiúscula e 1 caractere especial.
+            </small>
+
+            <ul id="requisitos-nova-senha" class="senha-requisitos">
+                <li data-regra="tamanho">Pelo menos 8 caracteres</li>
+                <li data-regra="maiuscula">Pelo menos 1 letra maiúscula</li>
+                <li data-regra="especial">Pelo menos 1 caractere especial</li>
+            </ul>
+
+            <label for="nova_senha_conf">Confirmar nova senha:</label>
+            <input
+                type="password"
+                id="nova_senha_conf"
+                name="confirmar_senha"
+                required
+                minlength="8"
+                autocomplete="new-password"
+                placeholder="Confirme a nova senha"
+            >
+
+            <small id="erro-nova-senha" class="mensagem-erro"></small>
+
+            <label class="mostrar-senha">
+                <input type="checkbox" id="mostrarSenha">
+                Mostrar senha
+            </label>
+
+            <input
+                type="submit"
+                id="btn-salvar-config"
+                value="Alterar senha"
+            >
+
+        </form>
+
+        <div class="links">
+            <a href="login.html">Voltar para o login</a>
+        </div>
+
+    </div>
+</main>
+
+<div class="rodape">
+    <footer class="footer">
+        <p>RecargaBUS© - Todos os direitos reservados.</p>
+    </footer>
+</div>
+
+</body>
+</html>

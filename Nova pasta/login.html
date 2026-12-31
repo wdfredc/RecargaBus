@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Login - RecargaBUS</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="icon" type="image/png" href="imagens/3-Photoroom.png">
+
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; frame-src 'none'">
+    <script defer src="js/script.js"></script>
+</head>
+<body class="tema-publica">
+
+<div class="cabecalho">
+    <header>
+        <a class="logo" href="index.html">
+            <img src="imagens/logo.png" alt="RecargaBUS">
+        </a>
+
+            <a href="login.html">Login</a>
+            <a href="cadastro.html">Cadastro</a>
+            <a href="suporte.html">Fale Conosco</a>
+
+        <div class="perfil-area">
+            <button type="button" class="perfil-btn" id="perfilBtn">
+                <img src="imagens/perfil-default.svg" id="fotoPerfil" class="foto-perfil" alt="Perfil" onerror="this.onerror=null;this.src='imagens/perfil-default.svg';">
+            </button>
+
+            <div class="menu-perfil" id="menuPerfil">
+                <button type="button" id="toggleTema" class="btn-tema">🌙 Tema Escuro</button>
+
+                <div class="ajuste-fonte">
+                    <span class="titulo-ajuste-fonte">Tamanho da fonte</span>
+                    <div class="controles-fonte">
+                        <button type="button" id="diminuirFonte" class="btn-fonte">A-</button>
+                        <button type="button" id="fontePadrao" class="btn-fonte">A</button>
+                        <button type="button" id="aumentarFonte" class="btn-fonte">A+</button>
+                    </div>
+                </div>
+
+                <a href="index.html">Tela inicial</a>
+
+                    <a href="login.html">Login</a>
+                    <a href="cadastro.html">Cadastro</a>
+                    <a href="suporte.html">Fale Conosco</a>
+                
+            </div>
+        </div>
+    </header>
+</div>
+
+<main>
+    <div class="login-container">
+        <h1>Entrar</h1>
+
+        <form novalidate autocomplete="off" data-demo="logar">
+            <small class="aviso">Demonstração · Avance sem preencher dados reais.</small>
+            <label for="cpf">CPF:</label>
+            <input type="text" id="cpf" name="cpf" maxlength="14" required>
+
+            <label for="senha">Senha:</label>
+            <input type="password" id="senha" name="senha" required>
+
+            <label><input type="checkbox" id="mostrarSenha"> Mostrar senha</label>
+            <input type="submit" value="Entrar">
+        </form>
+
+        <div class="links">
+            <a href="recuperarsenha.html">Esqueceu sua senha?</a><br>
+            <a href="cadastro.html">Ainda não tem conta? Crie uma aqui</a><br>
+            <a href="index.html">Voltar para página inicial</a>
+        </div>
+    </div>
+</main>
+
+<div class="rodape">
+    <footer class="footer">
+        <p>RecargaBUS© - Todos os direitos reservados.</p>
+    </footer>
+</div>
+
+</body>
+</html>

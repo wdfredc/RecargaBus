@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastrar Cartão - RecargaBUS</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="icon" type="image/png" href="imagens/3-Photoroom.png">
+
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; frame-src 'none'">
+    <script defer src="js/script.js"></script>
+</head>
+<body>
+
+<div class="cabecalho">
+    <header>
+    	<a class="logo" href="inicio_logado.html">
+    	<img src="imagens/logo.png" alt="RecargaBUS">
+		</a>
+        <a href="paginainicial.html">Voltar</a>
+        <a href="config.html">Configurações</a>
+        <a href="index.html">Sair</a>
+    </header>
+</div>
+
+<main>
+<div class="container-cadastro">
+    <h1>Cadastrar novo cartão</h1>
+
+    <form novalidate autocomplete="off" data-demo="salvar_cartao">
+            <small class="aviso">Demonstração · Avance sem preencher dados reais.</small>
+        <label for="numero_cartao">Número do cartão:</label>
+        <input type="text" id="numero_cartao" name="numero_cartao" required maxlength="25" inputmode="text" pattern="[A-Za-z0-9.-]{1,25}" placeholder="Digite até 25 caracteres">
+        <small id="erro-numero-cartao" class="mensagem-erro"></small>
+
+        <label for="id_empresa">Empresa de transporte:</label>
+        <select id="id_empresa" name="id_empresa" required>
+            <option value="">Selecione</option>
+            
+                <option value="1">
+                    Transporte Urbano
+                </option>
+            
+        </select>
+
+        <input type="submit" value="Salvar cartão" >
+    </form>
+
+    <div class="links">
+        <a href="paginainicial.html">Voltar para a área de recarga</a>
+    </div>
+</div>
+    </main>
+    
+<div class="rodape">
+    <footer class="footer">
+        <p>RecargaBUS© - Todos os direitos reservados.</p>
+    </footer>
+</div>
+
+</body>
+</html>
